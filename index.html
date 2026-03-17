@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>💖 I Love You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff2d78;
+            --rose-clair: #ff6eb4;
+            --rose-pale: #ffb3d1;
+            --noir: #0a0008;
+            --violet: #8b00ff;
+            --or: #ffd700;
+            --blanc: #fff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+        body {
+            min-height: 100vh;
+            background: var(--noir);
+            overflow-x: hidden;
+            font-family: 'Montserrat', sans-serif;
+            cursor: none;
+        }
+ 
+        /* ---- CURSEUR PERSONNALISÉ ---- */
+        .cursor {
+            width: 20px; height: 20px;
+            border: 2px solid var(--rose);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform .1s, width .2s, height .2s, background .2s;
+            z-index: 9999;
+        }
+        .cursor.click { width: 40px; height: 40px; background: rgba(255,45,120,.3); }
+ 
+        /* ---- FOND ANIMÉ ---- */
+        .bg-circles {
+            position: fixed; inset: 0; z-index: 0; overflow: hidden;
+        }
+        .bg-circle {
+            position: absolute; border-radius: 50%;
+            border: 1px solid rgba(255,45,120,.15);
+            animation: expandRing linear infinite;
+        }
+        @keyframes expandRing {
+            0%  { transform: translate(-50%,-50%) scale(0); opacity: .7; }
+            100%{ transform: translate(-50%,-50%) scale(4); opacity: 0; }
+        }
+ 
+        /* ---- ORBITE PRINCIPALE ---- */
+        .orbit-container {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        .orbit {
+            position: absolute; border-radius: 50%;
+            border: 1px solid rgba(255,45,120,.2);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spinOrbit linear infinite;
+        }
+        @keyframes spinOrbit { to { transform: translate(-50%,-50%) rotate(360deg); } }
+ 
+        .orbit-dot {
+            position: absolute; top: 0; left: 50%;
+            width: 10px; height: 10px;
+            background: var(--rose);
+            border-radius: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            box-shadow: 0 0 10px var(--rose), 0 0 20px var(--rose);
+        }
+ 
+        /* ---- CENTRE GLOWING ---- */
+        .center-glow {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            text-align: center;
+        }
+        .glow-ring {
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,45,120,.25) 0%, rgba(139,0,255,.1) 50%, transparent 70%);
+            display: flex; align-items: center; justify-content: center;
+            animation: glowPulse 2s ease-in-out infinite;
+            position: relative;
+        }
+        @keyframes glowPulse {
+            0%,100% { box-shadow: 0 0 40px rgba(255,45,120,.4), 0 0 80px rgba(255,45,120,.2), 0 0 120px rgba(139,0,255,.1); }
+            50%      { box-shadow: 0 0 80px rgba(255,45,120,.7), 0 0 160px rgba(255,45,120,.4), 0 0 240px rgba(139,0,255,.2); }
+        }
+        .main-heart {
+            font-size: 90px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+            display: block; line-height: 1;
+            filter: drop-shadow(0 0 30px var(--rose));
+        }
+        @keyframes heartbeat {
+            0%,100% { transform: scale(1); }
+            14%     { transform: scale(1.18); }
+            28%     { transform: scale(1); }
+            42%     { transform: scale(1.12); }
+            70%     { transform: scale(1); }
+        }
+ 
+        /* ---- TEXTE PRINCIPAL ---- */
+        .title-container {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, calc(-50% + 145px));
+            z-index: 3; text-align: center; width: 100%;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 9vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--blanc) 0%, var(--rose-pale) 40%, var(--rose) 70%, var(--violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+        @keyframes titleShimmer {
+            0%,100% { filter: brightness(1); }
+            50%      { filter: brightness(1.3); }
+        }
+        .subtitle {
+            font-size: clamp(.85rem, 2.5vw, 1.1rem);
+            color: rgba(255,179,209,.6);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            font-weight: 300;
+            animation: fadeInOut 4s ease-in-out infinite;
+        }
+        @keyframes fadeInOut {
+            0%,100% { opacity: .5; }
+            50%     { opacity: 1; }
+        }
+ 
+        /* ---- COEURS FLOTTANTS ---- */
+        .floating-heart {
+            position: fixed; pointer-events: none;
+            font-size: clamp(1.2rem, 3vw, 2.2rem);
+            animation: floatUp ease-in forwards;
+            z-index: 4;
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(0) scale(0) rotate(0deg); opacity: 1; }
+            20%  { transform: translateY(-20vh) scale(1) rotate(-10deg); opacity: 1; }
+            80%  { opacity: .8; }
+            100% { transform: translateY(-100vh) scale(.5) rotate(20deg); opacity: 0; }
+        }
+ 
+        /* ---- PARTICULES ---- */
+        .particle {
+            position: fixed; border-radius: 50%;
+            pointer-events: none; z-index: 4;
+            animation: particleFly ease-out forwards;
+        }
+        @keyframes particleFly {
+            0%   { transform: translate(0,0) scale(1); opacity: 1; }
+            100% { opacity: 0; }
+        }
+ 
+        /* ---- MENU FLOTTANT ---- */
+        .fab-container {
+            position: fixed; bottom: 40px; right: 25px;
+            z-index: 100; display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+        }
+        .fab-main {
+            width: 60px; height: 60px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--violet));
+            border: none; color: #fff; font-size: 24px; cursor: pointer;
+            box-shadow: 0 4px 20px rgba(255,45,120,.5);
+            transition: transform .3s, box-shadow .3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .fab-main:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(255,45,120,.7); }
+        .fab-main.open { transform: rotate(45deg); }
+ 
+        .fab-actions {
+            display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+            overflow: hidden; max-height: 0; transition: max-height .4s ease;
+        }
+        .fab-actions.open { max-height: 300px; }
+        .fab-action {
+            display: flex; align-items: center; gap: 10px;
+            background: rgba(255,255,255,.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,45,120,.3);
+            border-radius: 30px; padding: 10px 18px;
+            color: var(--rose-pale); font-size: .85rem;
+            cursor: pointer; white-space: nowrap;
+            transition: background .2s, transform .2s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .fab-action:hover { background: rgba(255,45,120,.2); transform: translateX(-4px); }
+ 
+        /* ---- COMPTEUR DE CLICS ---- */
+        .click-counter {
+            position: fixed; top: 25px; left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            font-size: .75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,110,180,.5);
+            font-weight: 300;
+        }
+ 
+        /* ---- FLASH ---- */
+        .flash {
+            position: fixed; inset: 0; z-index: 200;
+            background: radial-gradient(circle, rgba(255,45,120,.4), transparent);
+            pointer-events: none; opacity: 0;
+            animation: flashBurst .4s ease-out forwards;
+        }
+        @keyframes flashBurst {
+            0%  { opacity: 1; }
+            100%{ opacity: 0; }
+        }
+ 
+        /* ---- SPLASH SCREEN ---- */
+        #splash {
+            position: fixed; inset: 0; z-index: 1000;
+            background: var(--noir);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            transition: opacity .8s ease, transform .8s ease;
+        }
+        #splash.hide {
+            opacity: 0; transform: scale(1.05); pointer-events: none;
+        }
+        .splash-ring {
+            width: 180px; height: 180px; border-radius: 50%;
+            border: 2px solid rgba(255,45,120,.3);
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            animation: splashPulse 2s ease-in-out infinite;
+            margin-bottom: 40px;
+        }
+        @keyframes splashPulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(255,45,120,.4); }
+            50%      { box-shadow: 0 0 0 30px rgba(255,45,120,0); }
+        }
+        .splash-ring::before,
+        .splash-ring::after {
+            content:''; position:absolute; border-radius:50%;
+            border: 1px solid rgba(255,45,120,.15);
+            animation: splashRingExpand 2s ease-out infinite;
+        }
+        .splash-ring::before { width:220px;height:220px; animation-delay:.3s; }
+        .splash-ring::after  { width:260px;height:260px; animation-delay:.6s; }
+        @keyframes splashRingExpand {
+            0%  { transform:scale(.8); opacity:.5; }
+            100%{ transform:scale(1.2); opacity:0; }
+        }
+        .splash-emoji {
+            font-size: 80px;
+            animation: splashHeart 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px var(--rose));
+        }
+        @keyframes splashHeart {
+            0%,100%{ transform:scale(1); }
+            50%    { transform:scale(1.15); }
+        }
+        .splash-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: .75rem; letter-spacing: 5px;
+            text-transform: uppercase;
+            color: rgba(255,110,180,.5);
+            font-weight: 300;
+            margin-bottom: 50px;
+        }
+        .splash-btn {
+            position: relative;
+            padding: 18px 52px;
+            background: transparent;
+            border: 2px solid var(--rose);
+            border-radius: 60px;
+            color: var(--blanc);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            overflow: hidden;
+            transition: color .3s, transform .2s;
+        }
+        .splash-btn::before {
+            content:'';
+            position:absolute; inset:0;
+            background: linear-gradient(135deg, var(--rose), var(--violet));
+            transform: scaleX(0); transform-origin: left;
+            transition: transform .4s ease;
+            z-index: 0;
+        }
+        .splash-btn:hover::before { transform: scaleX(1); }
+        .splash-btn:hover { transform: scale(1.05); }
+        .splash-btn span { position: relative; z-index: 1; }
+        .splash-hint {
+            margin-top: 20px;
+            font-size: .7rem;
+            letter-spacing: 2px;
+            color: rgba(255,110,180,.3);
+            font-family: 'Montserrat', sans-serif;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+ 
+        /* ---- TOAST ---- */
+        .toast {
+            position: fixed; bottom: 120px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(255,45,120,.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,45,120,.4);
+            color: var(--rose-pale);
+            padding: 10px 24px; border-radius: 30px;
+            font-size: .85rem; letter-spacing: 1px;
+            z-index: 300; opacity: 0;
+            transition: opacity .3s, transform .3s;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+ 
+        /* ---- ÉTOILES BG ---- */
+        .star {
+            position: fixed; background: #fff;
+            border-radius: 50%; pointer-events: none;
+            animation: twinkle ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%,100% { opacity: .1; transform: scale(1); }
+            50%     { opacity: .6; transform: scale(1.5); }
+        }
+ 
+        /* ---- ANNEAU DE TEXTE CIRCULAIRE ---- */
+        .circular-text {
+            position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            animation: spinOrbit 20s linear infinite reverse;
+        }
+ 
+        /* ---- ÉCRAN D'ACCUEIL (SPLASH) ---- */
+        #splash {
+            position: fixed; inset: 0; z-index: 10000;
+            background: var(--noir);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 32px;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+        #splash.hidden {
+            opacity: 0; visibility: hidden; pointer-events: none;
+        }
+        .splash-hearts {
+            font-size: 70px;
+            animation: splashPulse 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px var(--rose));
+        }
+        @keyframes splashPulse {
+            0%,100% { transform: scale(1); }
+            50%      { transform: scale(1.15); }
+        }
+        .splash-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            font-weight: 700;
+            color: rgba(255,179,209,.8);
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 0 30px;
+        }
+        .splash-sub {
+            font-size: .8rem;
+            letter-spacing: 4px;
+            color: rgba(255,110,180,.4);
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        .splash-btn {
+            position: relative;
+            padding: 18px 52px;
+            border: none; border-radius: 60px;
+            background: linear-gradient(135deg, var(--rose), var(--violet));
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255,45,120,.5), 0 0 60px rgba(139,0,255,.3);
+            transition: transform .2s, box-shadow .2s;
+            animation: btnGlow 2s ease-in-out infinite;
+        }
+        @keyframes btnGlow {
+            0%,100% { box-shadow: 0 0 30px rgba(255,45,120,.5), 0 0 60px rgba(139,0,255,.3); }
+            50%      { box-shadow: 0 0 60px rgba(255,45,120,.8), 0 0 100px rgba(139,0,255,.5); }
+        }
+        .splash-btn:hover  { transform: scale(1.07); }
+        .splash-btn:active { transform: scale(.96); }
+        .splash-btn::before {
+            content: '';
+            position: absolute; top: -50%; left: -60%;
+            width: 50%; height: 200%;
+            background: rgba(255,255,255,.25);
+            transform: skewX(-25deg);
+            animation: shimmerBtn 2.5s ease-in-out infinite;
+        }
+        @keyframes shimmerBtn {
+            0%   { left: -60%; }
+            60%,100% { left: 130%; }
+        }
+        .splash-rings {
+            position: absolute; inset: 0; pointer-events: none;
+        }
+        .splash-ring {
+            position: absolute; border-radius: 50%;
+            border: 1px solid rgba(255,45,120,.12);
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            animation: splashRingPulse ease-in-out infinite;
+        }
+        @keyframes splashRingPulse {
+            0%,100% { opacity: .3; }
+            50%      { opacity: .8; }
+        }
+        /* ---- ANIMATIONS PERSONNAGE ---- */
+        @keyframes floatMini {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+        /* Tremblement de peur du personnage entier */
+        #splashChar { animation: scareTremble 0.18s ease-in-out infinite; }
+        @keyframes scareTremble {
+            0%,100% { transform: translate(0,0) rotate(0deg); }
+            25%     { transform: translate(-2px, 1px) rotate(-0.8deg); }
+            50%     { transform: translate(2px, -1px) rotate(0.8deg); }
+            75%     { transform: translate(-1px, 2px) rotate(-0.4deg); }
+        }
+        /* Le cœur bat vite (rythme cardiaque rapide de peur) */
+        #heartGroup { animation: scaredBeat 0.5s ease-in-out infinite; transform-origin: 26px 230px; }
+        @keyframes scaredBeat {
+            0%,100% { transform: scale(1); }
+            40%     { transform: scale(1.15); }
+            60%     { transform: scale(0.95); }
+        }
+        /* Bras gauche tremble légèrement */
+        #armL { animation: armTremble 0.22s ease-in-out infinite; transform-origin: 66px 148px; }
+        @keyframes armTremble {
+            0%,100% { transform: rotate(0deg); }
+            50%     { transform: rotate(-2deg); }
+        }
+ 
+        /* ---- FIN D'ANIMATION (après 15s) ---- */
+        #endScreen {
+            position: fixed; inset: 0; z-index: 5000;
+            background: radial-gradient(circle at center, rgba(10,0,8,.97) 0%, rgba(10,0,8,1) 100%);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 28px;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 1.2s ease, visibility 1.2s ease;
+        }
+        #endScreen.show { opacity: 1; visibility: visible; pointer-events: all; }
+        .end-heart { font-size: 80px; animation: endPulse 1.8s ease-in-out infinite; filter: drop-shadow(0 0 30px var(--rose)); }
+        @keyframes endPulse {
+            0%,100%{ transform: scale(1); }
+            50%    { transform: scale(1.15); }
+        }
+        .end-msg {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 6vw, 2.8rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, #ffb3d1 40%, #ff2d78 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; text-align: center; padding: 0 30px;
+        }
+        .end-sub {
+            font-size: .8rem; letter-spacing: 4px; color: rgba(255,110,180,.5);
+            text-transform: uppercase; font-weight: 300;
+        }
+        .end-btn {
+            padding: 14px 40px; border-radius: 50px;
+            background: linear-gradient(135deg, var(--rose), var(--violet));
+            border: none; color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: .9rem; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 0 25px rgba(255,45,120,.5);
+            transition: transform .2s;
+        }
+        .end-btn:hover { transform: scale(1.07); }
+    </style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+ 
+<!-- ========== ÉCRAN D'ACCUEIL ========== -->
+<div id="splash">
+    <div class="splash-rings">
+        <div class="splash-ring" style="width:300px;height:300px;animation-duration:2s;animation-delay:0s;"></div>
+        <div class="splash-ring" style="width:420px;height:420px;animation-duration:2s;animation-delay:.4s;"></div>
+        <div class="splash-ring" style="width:550px;height:550px;animation-duration:2s;animation-delay:.8s;"></div>
+    </div>
+ 
+    <!-- PERSONNAGE SVG — tient son vrai cœur, expression de peur -->
+    <svg id="splashChar" viewBox="0 0 220 310" width="200" height="282" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 18px rgba(255,45,120,.4));overflow:visible">
+        <defs>
+            <radialGradient id="skinG" cx="50%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#fcd5a0"/>
+                <stop offset="100%" stop-color="#e8955a"/>
+            </radialGradient>
+            <radialGradient id="heartG" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ff4488"/>
+                <stop offset="100%" stop-color="#aa0033"/>
+            </radialGradient>
+            <radialGradient id="bodyG" cx="50%" cy="20%" r="70%">
+                <stop offset="0%" stop-color="#6633aa"/>
+                <stop offset="100%" stop-color="#330066"/>
+            </radialGradient>
+            <radialGradient id="woundG" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#cc0033"/>
+                <stop offset="100%" stop-color="#660011"/>
+            </radialGradient>
+        </defs>
+ 
+        <!-- Ombre sol -->
+        <ellipse cx="110" cy="303" rx="46" ry="7" fill="rgba(0,0,0,.3)"/>
+ 
+        <!-- Jambes légèrement écartées (posture de peur) -->
+        <rect x="72" y="210" width="28" height="60" rx="14" fill="#220044"/>
+        <rect x="118" y="213" width="28" height="57" rx="14" fill="#220044"/>
+        <!-- Pieds -->
+        <ellipse cx="86"  cy="270" rx="18" ry="9" fill="#110033"/>
+        <ellipse cx="132" cy="270" rx="18" ry="9" fill="#110033"/>
+ 
+        <!-- Corps — trou béant à gauche (cœur arraché) -->
+        <rect x="66" y="132" width="88" height="84" rx="18" fill="url(#bodyG)"/>
+        <!-- Plaie / trou dans la poitrine -->
+        <ellipse cx="98" cy="163" rx="18" ry="16" fill="url(#woundG)"/>
+        <ellipse cx="98" cy="163" rx="12" ry="11" fill="#440011"/>
+        <!-- Sang / lueur rouge autour du trou -->
+        <ellipse cx="98" cy="163" rx="22" ry="19" fill="none" stroke="rgba(200,0,50,.5)" stroke-width="3"/>
+        <!-- Petites gouttes de sang -->
+        <ellipse cx="88"  cy="182" rx="3" ry="5" fill="#cc0033" opacity=".8"/>
+        <ellipse cx="102" cy="186" rx="2" ry="4" fill="#cc0033" opacity=".7"/>
+        <ellipse cx="112" cy="179" rx="2" ry="3.5" fill="#cc0033" opacity=".6"/>
+ 
+        <!-- Bras GAUCHE — tendu vers l'avant, tient le cœur, tremble -->
+        <g id="armL" style="transform-origin:66px 148px">
+            <path d="M 66 148 Q 28 150 14 168" stroke="#e8955a" stroke-width="20" stroke-linecap="round" fill="none"/>
+            <!-- Avant-bras -->
+            <path d="M 14 168 Q 10 188 22 202" stroke="#e8955a" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <!-- Paume ouverte -->
+            <ellipse cx="24" cy="207" rx="13" ry="10" fill="url(#skinG)"/>
+            <!-- Doigts écartés (peur) -->
+            <line x1="14" y1="202" x2="8"  y2="194" stroke="#e8955a" stroke-width="7" stroke-linecap="round"/>
+            <line x1="20" y1="200" x2="16" y2="191" stroke="#e8955a" stroke-width="7" stroke-linecap="round"/>
+            <line x1="26" y1="199" x2="25" y2="190" stroke="#e8955a" stroke-width="7" stroke-linecap="round"/>
+            <line x1="32" y1="201" x2="34" y2="192" stroke="#e8955a" stroke-width="7" stroke-linecap="round"/>
+        </g>
+ 
+        <!-- Bras DROIT — replié vers la bouche (geste de choc/peur) -->
+        <g id="armR">
+            <path d="M 154 148 Q 185 140 192 120" stroke="#e8955a" stroke-width="20" stroke-linecap="round" fill="none"/>
+            <!-- Main sur la bouche -->
+            <ellipse cx="192" cy="115" rx="14" ry="11" fill="url(#skinG)"/>
+            <!-- Doigts -->
+            <line x1="185" y1="108" x2="180" y2="100" stroke="#e8955a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="191" y1="106" x2="189" y2="97"  stroke="#e8955a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="197" y1="107" x2="198" y2="98"  stroke="#e8955a" stroke-width="6" stroke-linecap="round"/>
+            <line x1="202" y1="111" x2="206" y2="103" stroke="#e8955a" stroke-width="6" stroke-linecap="round"/>
+        </g>
+ 
+        <!-- LE CŒUR tenu dans la main gauche — bat, dégouline -->
+        <g id="heartGroup" style="transform-origin:26px 230px">
+            <!-- Artères / veines qui sortent du cœur -->
+            <path d="M 30 218 Q 50 195 82 175" stroke="#880022" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>
+            <path d="M 36 216 Q 55 200 88 178" stroke="#cc0044" stroke-width="2" fill="none" stroke-linecap="round" opacity=".5"/>
+            <path d="M 22 222 Q 10 210 6  195" stroke="#880022" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+            <!-- Le cœur anatomique (forme organique, pas romantique) -->
+            <path d="M 26 250
+                     C 26 250  0 236  0 216
+                     C  0 200  8 190 18 190
+                     C 24 190 28 194 26 200
+                     C 24 194 30 189 38 190
+                     C 50 190 56 200 52 216
+                     C 52 236 26 250 26 250 Z"
+                fill="url(#heartG)" stroke="#660011" stroke-width="1.5"/>
+            <!-- Texture organique -->
+            <path d="M 12 208 Q 20 204 22 212" stroke="rgba(255,100,130,.4)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M 16 218 Q 26 214 28 222" stroke="rgba(255,100,130,.3)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Reflet vivant -->
+            <ellipse cx="16" cy="207" rx="6" ry="4" fill="rgba(255,150,170,.25)" transform="rotate(-20,16,207)"/>
+            <!-- Gouttes de sang sous le cœur -->
+            <path d="M 18 250 Q 16 258 18 264" stroke="#cc0033" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+            <path d="M 28 252 Q 27 262 30 268" stroke="#cc0033" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/>
+            <ellipse cx="18" cy="265" rx="3" ry="4" fill="#cc0033" opacity=".7"/>
+            <ellipse cx="30" cy="269" rx="2.5" ry="3.5" fill="#cc0033" opacity=".6"/>
+        </g>
+ 
+        <!-- TÊTE -->
+        <circle cx="110" cy="98" r="40" fill="url(#skinG)"/>
+ 
+        <!-- Cheveux en bataille (peur) -->
+        <path d="M 72 85 Q 70 52 110 48 Q 150 52 148 85" fill="#1a0800"/>
+        <!-- Mèches dressées (cheveux sur la tête dressés de peur) -->
+        <path d="M 88 50 Q 84 32 90 28 Q 94 22 96 34" fill="#1a0800"/>
+        <path d="M 100 47 Q 100 28 104 24 Q 108 18 108 32" fill="#1a0800"/>
+        <path d="M 112 49 Q 116 30 120 28 Q 126 24 122 38" fill="#1a0800"/>
+        <path d="M 72 80 Q 60 65 64 52 Q 68 42 76 50" fill="#1a0800"/>
+        <path d="M 148 80 Q 160 65 156 52 Q 152 42 144 50" fill="#1a0800"/>
+ 
+        <!-- Oreilles -->
+        <ellipse cx="70"  cy="100" rx="8" ry="11" fill="#e8955a"/>
+        <ellipse cx="150" cy="100" rx="8" ry="11" fill="#e8955a"/>
+        <ellipse cx="70"  cy="100" rx="4.5" ry="6.5" fill="#d07840"/>
+        <ellipse cx="150" cy="100" rx="4.5" ry="6.5" fill="#d07840"/>
+ 
+        <!-- YEUX ÉCARQUILLÉS de peur — grands, blancs, pupilles minuscules -->
+        <!-- Oeil gauche -->
+        <ellipse cx="94"  cy="97" rx="11" ry="13" fill="white"/>
+        <ellipse cx="94"  cy="97" rx="7"  ry="8"  fill="#1a0800"/>
+        <circle  cx="94"  cy="97" r="3.5"          fill="#0a0400"/>
+        <circle  cx="97"  cy="93" r="2.5"           fill="white"/><!-- reflet -->
+        <!-- Oeil droit -->
+        <ellipse cx="126" cy="97" rx="11" ry="13" fill="white"/>
+        <ellipse cx="126" cy="97" rx="7"  ry="8"  fill="#1a0800"/>
+        <circle  cx="126" cy="97" r="3.5"          fill="#0a0400"/>
+        <circle  cx="129" cy="93" r="2.5"           fill="white"/><!-- reflet -->
+        <!-- Cernes / ombres sous les yeux (épuisé de peur) -->
+        <ellipse cx="94"  cy="109" rx="10" ry="4" fill="rgba(150,60,30,.25)"/>
+        <ellipse cx="126" cy="109" rx="10" ry="4" fill="rgba(150,60,30,.25)"/>
+ 
+        <!-- Sourcils LEVÉS au max (peur extrême) -->
+        <path d="M 82 80 Q 94 71 106 78" stroke="#1a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 114 78 Q 126 71 138 80" stroke="#1a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+ 
+        <!-- Nez -->
+        <path d="M 107 106 Q 110 112 113 106" stroke="#c07040" stroke-width="2" fill="none" stroke-linecap="round"/>
+ 
+        <!-- Bouche ouverte de peur (O) -->
+        <ellipse cx="110" cy="122" rx="10" ry="8" fill="#330010"/>
+        <path d="M 100 118 Q 110 116 120 118" fill="#cc4444" stroke="none"/>
+        <!-- Dents du haut -->
+        <rect x="104" y="116" width="7" height="6" rx="2" fill="white"/>
+        <rect x="112" y="116" width="7" height="6" rx="2" fill="white"/>
+ 
+        <!-- Joues pâles de frayeur (blanches, pas roses) -->
+        <ellipse cx="78"  cy="108" rx="10" ry="7" fill="rgba(255,240,220,.2)"/>
+        <ellipse cx="142" cy="108" rx="10" ry="7" fill="rgba(255,240,220,.2)"/>
+ 
+        <!-- Sueur de peur -->
+        <path d="M 148 82 Q 152 72 150 65" stroke="rgba(150,200,255,.7)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <ellipse cx="150" cy="63" rx="3" ry="4" fill="rgba(150,200,255,.6)"/>
+        <path d="M 158 90 Q 163 82 161 76" stroke="rgba(150,200,255,.5)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="161" cy="74" rx="2.5" ry="3.5" fill="rgba(150,200,255,.5)"/>
+ 
+        <!-- Lignes de choc rayonnantes autour de la tête -->
+        <line x1="65"  y1="60"  x2="54"  y2="48"  stroke="rgba(255,200,50,.4)"  stroke-width="2" stroke-linecap="round"/>
+        <line x1="110" y1="52"  x2="110" y2="38"   stroke="rgba(255,200,50,.35)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="155" y1="60"  x2="166" y2="48"   stroke="rgba(255,200,50,.4)"  stroke-width="2" stroke-linecap="round"/>
+        <line x1="60"  y1="100" x2="44"  y2="96"   stroke="rgba(255,200,50,.3)"  stroke-width="2" stroke-linecap="round"/>
+        <line x1="160" y1="100" x2="176" y2="96"   stroke="rgba(255,200,50,.3)"  stroke-width="2" stroke-linecap="round"/>
+ 
+        <!-- Points d'exclamation peur !! -->
+        <text x="168" y="75" font-size="18" fill="rgba(255,220,50,.8)" font-weight="bold" font-family="serif">!</text>
+        <text x="180" y="62" font-size="13" fill="rgba(255,220,50,.6)" font-weight="bold" font-family="serif">!</text>
+    </svg>
+ 
+    <div>
+        <p class="splash-title">Une surprise t'attend…</p>
+        <p class="splash-sub" style="text-align:center;margin-top:10px;">appuie pour découvrir</p>
+    </div>
+ 
+    <!-- Bouton avec compte à rebours circulaire -->
+    <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+        <svg id="countdownSvg" width="200" height="200" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none;">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,45,120,.15)" stroke-width="3"/>
+            <circle id="countdownArc" cx="100" cy="100" r="88"
+                fill="none" stroke="var(--rose)" stroke-width="3"
+                stroke-linecap="round"
+                stroke-dasharray="553"
+                stroke-dashoffset="0"
+                style="transition:stroke-dashoffset .95s linear;filter:drop-shadow(0 0 6px var(--rose));"/>
+        </svg>
+        <button class="splash-btn" id="splashBtn" onclick="launchApp()">
+            <span id="splashBtnText">❤ Ouvrir</span>
+            <span id="splashBtnCount" style="display:inline-block;min-width:22px;opacity:.7;font-size:.9em;margin-left:6px;">8</span>
+        </button>
+    </div>
+</div>
+ 
+<!-- ========== CONTENU PRINCIPAL ========== -->
+ 
+<!-- ÉTOILES -->
+<div id="stars"></div>
+ 
+<!-- FOND CERCLES -->
+<div class="bg-circles" id="bgCircles"></div>
+ 
+<!-- ORBITES -->
+<div class="orbit-container" id="orbits"></div>
+ 
+<!-- CENTRE -->
+<div class="center-glow">
+    <div class="glow-ring">
+        <span class="main-heart" id="mainHeart">❤️</span>
+    </div>
+</div>
+ 
+<!-- TEXTE CIRCULAIRE SVG -->
+<svg class="circular-text" width="500" height="500" viewBox="0 0 500 500">
+    <defs>
+        <path id="circle-path" d="M 250,250 m -160,0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+    </defs>
+    <text fill="rgba(255,110,180,0.4)" font-size="13" font-family="Montserrat" font-weight="300" letter-spacing="8">
+        <textPath href="#circle-path">
+            ❤ I LOVE YOU ❤ JE T'AIME ❤ TE AMO ❤ I LOVE YOU ❤ JE T'AIME ❤ TE AMO ❤
+        </textPath>
+    </text>
+</svg>
+ 
+<!-- TITRE -->
+<div class="title-container">
+    <h1>I ❤ YOU</h1>
+    <p class="subtitle">pour toujours &amp; à jamais</p>
+</div>
+ 
+<!-- COMPTEUR -->
+<div class="click-counter" id="counter">✨ clique pour de la magie</div>
+ 
+<!-- MENU FAB -->
+<div class="fab-container">
+    <div class="fab-actions" id="fabActions">
+        <button class="fab-action" onclick="burstHearts()">💥 Explosion de cœurs</button>
+        <button class="fab-action" onclick="changeTheme()">🎨 Changer de thème</button>
+        <button class="fab-action" onclick="confettiMode()">🎊 Confettis</button>
+        <button class="fab-action" onclick="sharePage()">📱 Partager sur TikTok</button>
+    </div>
+    <button class="fab-main" id="fabMain" onclick="toggleFab()">+</button>
+</div>
+ 
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+ 
+<!-- ========== ÉCRAN DE FIN ========== -->
+<div id="endScreen">
+    <div class="end-heart">💖</div>
+    <p class="end-msg">Pour toujours<br>&amp; à jamais ❤</p>
+    <p class="end-sub">merci d'avoir regardé</p>
+    <button class="end-btn" onclick="restartApp()">🔄 Rejouer</button>
+</div>
+ 
+<script>
+// ---- COMPTE À REBOURS SPLASH ----
+const COUNTDOWN = 8;
+let countLeft = COUNTDOWN;
+const arc = document.getElementById('countdownArc');
+const countEl = document.getElementById('splashBtnCount');
+const circumference = 2 * Math.PI * 88; // ≈ 553
+ 
+function tickCountdown(){
+    if(appStarted) return;
+    countLeft--;
+    // Mise à jour arc SVG
+    const offset = circumference * (countLeft / COUNTDOWN);
+    arc.style.strokeDashoffset = offset;
+    // Mise à jour chiffre
+    if(countLeft > 0){
+        countEl.textContent = countLeft;
+        setTimeout(tickCountdown, 1000);
+    } else {
+        countEl.textContent = '';
+        // Auto-lancement
+        launchApp();
+    }
+}
+// Démarre le compte à rebours 1s après chargement
+setTimeout(() => {
+    arc.style.strokeDashoffset = circumference; // reset visuel instantané
+    setTimeout(tickCountdown, 1000);
+}, 100);
+ 
+// ---- SPLASH SCREEN ----
+let appStarted = false;
+let heartInterval, bgCircleInterval;
+ 
+function launchApp(){
+    if(appStarted) return;
+    appStarted = true;
+    const splash = document.getElementById('splash');
+    for(let i = 0; i < 20; i++) setTimeout(() => createHeart(), i * 60);
+    flash();
+    splash.classList.add('hidden');
+    startIntervals();
+    // ---- FIN après 15 secondes ----
+    setTimeout(endApp, 15000);
+}
+ 
+function endApp(){
+    // Arrête les intervalles
+    clearInterval(heartInterval);
+    clearInterval(bgCircleInterval);
+    // Supprime les éléments flottants
+    document.querySelectorAll('.floating-heart,.bg-circle,.particle').forEach(e => e.remove());
+    // Affiche l'écran de fin
+    document.getElementById('endScreen').classList.add('show');
+}
+ 
+function restartApp(){
+    location.reload();
+}
+ 
+function startIntervals(){
+    bgCircleInterval = setInterval(() => {
+        const c = document.createElement('div');
+        c.className = 'bg-circle';
+        const sz = Math.random() * 300 + 150;
+        c.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${Math.random()*6+5}s;`;
+        bgCircles.appendChild(c);
+        setTimeout(() => c.remove(), 12000);
+    }, 800);
+ 
+    heartInterval = setInterval(() => createHeart(), window.innerWidth<768 ? 700 : 500);
+}
+ 
+// ---- CURSEUR ----
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+});
+document.addEventListener('mousedown', () => cursor.classList.add('click'));
+document.addEventListener('mouseup',   () => cursor.classList.remove('click'));
+ 
+// ---- ÉTOILES ----
+const starsEl = document.getElementById('stars');
+for(let i = 0; i < 80; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2 + 1;
+    s.style.cssText = `
+        width:${sz}px;height:${sz}px;
+        left:${Math.random()*100}vw;top:${Math.random()*100}vh;
+        animation-duration:${Math.random()*3+2}s;
+        animation-delay:${Math.random()*4}s;
+    `;
+    starsEl.appendChild(s);
+}
+ 
+// ---- CERCLES BG — démarré par launchApp() ----
+const bgCircles = document.getElementById('bgCircles');
+ 
+// ---- ORBITES ----
+const orbitsEl = document.getElementById('orbits');
+const orbitSizes = [
+    {r: 130, dur: 8,  n: 4},
+    {r: 190, dur: 14, n: 6},
+    {r: 260, dur: 22, n: 8},
+];
+orbitSizes.forEach(({r, dur, n}) => {
+    const ring = document.createElement('div');
+    ring.className = 'orbit';
+    ring.style.cssText = `width:${r*2}px;height:${r*2}px;animation-duration:${dur}s;`;
+    for(let i = 0; i < n; i++){
+        const dot = document.createElement('div');
+        dot.className = 'orbit-dot';
+        const angle = (360/n)*i;
+        const rad = angle * Math.PI/180;
+        dot.style.cssText = `
+            left:${r + r*Math.cos(rad)}px;
+            top:${r + r*Math.sin(rad)}px;
+            width:${4+Math.random()*6}px;height:${4+Math.random()*6}px;
+            background:${Math.random()>.5?'var(--rose)':'var(--violet)'};
+            box-shadow:0 0 ${6+Math.random()*10}px currentColor;
+        `;
+        ring.appendChild(dot);
+    }
+    orbitsEl.appendChild(ring);
+});
+ 
+// ---- COEURS FLOTTANTS AUTO ----
+function createHeart(x, y){
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    const emojis = ['❤️','💖','💗','💓','💞','💝','🌸','✨'];
+    h.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = (x || Math.random()*90+5) + (x?'px':'vw');
+    h.style.bottom = (y || '5') + (y?'px':'vh');
+    h.style.animationDuration = (Math.random()*3+3.5)+'s';
+    h.style.fontSize = (Math.random()*20+14)+'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+}
+ 
+// ---- CLICK MAGIQUE ----
+let clickCount = 0;
+const counterEl = document.getElementById('counter');
+document.addEventListener('click', e => {
+    if(!appStarted) return;
+    if(e.target.closest('.fab-container')) return;
+    clickCount++;
+    counterEl.textContent = `💖 ${clickCount} déclaration${clickCount>1?'s':''} d'amour`;
+ 
+    // Burst local
+    for(let i = 0; i < 6; i++){
+        const h = document.createElement('div');
+        h.className = 'floating-heart';
+        h.innerHTML = ['❤️','💖','💗','✨'][Math.floor(Math.random()*4)];
+        h.style.left = e.clientX + 'px';
+        h.style.bottom = (window.innerHeight - e.clientY) + 'px';
+        h.style.animationDuration = (Math.random()*2+2)+'s';
+        h.style.fontSize = (Math.random()*15+10)+'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }
+ 
+    // Particules
+    for(let i = 0; i < 12; i++){
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const angle = (360/12)*i;
+        const dist  = 60 + Math.random()*60;
+        const rad   = angle * Math.PI/180;
+        const colors = ['#ff2d78','#ff6eb4','#8b00ff','#ffd700'];
+        const sz = Math.random()*6+3;
+        p.style.cssText = `
+            left:${e.clientX}px;top:${e.clientY}px;
+            width:${sz}px;height:${sz}px;
+            background:${colors[Math.floor(Math.random()*colors.length)]};
+            animation-duration:${Math.random()*.5+.5}s;
+            animation-name:particleFly;
+        `;
+        document.body.appendChild(p);
+        const kf = `@keyframes pf${i}{
+            to{transform:translate(${Math.cos(rad)*dist}px,${Math.sin(rad)*dist}px);opacity:0}
+        }`;
+        // Animate via JS
+        p.animate([
+            {transform:'translate(0,0) scale(1)',opacity:1},
+            {transform:`translate(${Math.cos(rad)*dist}px,${Math.sin(rad)*dist}px) scale(0)`,opacity:0}
+        ], {duration: 600+Math.random()*400, fill:'forwards'});
+        setTimeout(() => p.remove(), 1200);
+    }
+});
+ 
+// Auto coeurs — démarré par launchApp() seulement
+ 
+// ---- FAB ----
+const fabMain = document.getElementById('fabMain');
+const fabActions = document.getElementById('fabActions');
+let fabOpen = false;
+function toggleFab(){
+    fabOpen = !fabOpen;
+    fabMain.classList.toggle('open', fabOpen);
+    fabActions.classList.toggle('open', fabOpen);
+}
+ 
+// ---- FONCTIONS ----
+const themes = [
+    {rose:'#ff2d78', violet:'#8b00ff', label:'Rose & Violet'},
+    {rose:'#ff6b35', violet:'#f7c59f', label:'Coucher de soleil'},
+    {rose:'#00d4ff', violet:'#0080ff', label:'Océan'},
+    {rose:'#39ff14', violet:'#00ff8c', label:'Néon Vert'},
+    {rose:'#ff0099', violet:'#ff6600', label:'TikTok Vibes'},
+];
+let themeIndex = 0;
+ 
+function changeTheme(){
+    themeIndex = (themeIndex+1)%themes.length;
+    const t = themes[themeIndex];
+    document.documentElement.style.setProperty('--rose', t.rose);
+    document.documentElement.style.setProperty('--violet', t.violet);
+    showToast('🎨 Thème : ' + t.label);
+    flash();
+    toggleFab();
+}
+ 
+function burstHearts(){
+    for(let i = 0; i < 25; i++){
+        setTimeout(() => createHeart(), i * 80);
+    }
+    flash();
+    showToast('💥 Explosion de cœurs !');
+    toggleFab();
+}
+ 
+function confettiMode(){
+    const shapes = ['❤️','💖','🌸','✨','⭐','💫','🎊','🎉'];
+    for(let i = 0; i < 40; i++){
+        setTimeout(() => {
+            const h = document.createElement('div');
+            h.className = 'floating-heart';
+            h.innerHTML = shapes[Math.floor(Math.random()*shapes.length)];
+            h.style.left = Math.random()*100 + 'vw';
+            h.style.bottom = '0';
+            h.style.animationDuration = (Math.random()*4+2)+'s';
+            h.style.fontSize = (Math.random()*20+8)+'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 7000);
+        }, i * 50);
+    }
+    showToast('🎊 Mode confettis !');
+    toggleFab();
+}
+ 
+function sharePage(){
+    const msg = "❤️ Je t'aime infiniment ! Regarde ce que j'ai créé pour toi 🌸";
+    if(navigator.share){
+        navigator.share({title:'I Love You 💖', text: msg, url: location.href});
+    } else {
+        navigator.clipboard?.writeText(msg + ' ' + location.href)
+            .then(() => showToast('📋 Lien copié !'))
+            .catch(() => showToast('📱 ' + location.href));
+    }
+    toggleFab();
+}
+ 
+function flash(){
+    const f = document.createElement('div');
+    f.className = 'flash';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 500);
+}
+ 
+function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+ 
+// Double tap sur mobile = burst
+let lastTap = 0;
+document.addEventListener('touchend', e => {
+    if(!appStarted) return;
+    const now = Date.now();
+    if(now - lastTap < 300) burstHearts();
+    lastTap = now;
+});
+ 
+// Emoji dans le titre toutes les 3s
+const hearts = ['❤','💖','💗','💓','💞','💝'];
+let hi = 0;
+setInterval(() => {
+    const h1 = document.querySelector('h1');
+    hi = (hi+1)%hearts.length;
+    h1.innerHTML = `I ${hearts[hi]} YOU`;
+}, 3000);
+</script>
+</body>
+</html>
+ 
